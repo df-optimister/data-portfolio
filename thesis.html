@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>석사 논문: 트래킹 데이터로 확장한 축구 선수 평가 모델 — 김근우</title>
+<meta name="description" content="StatsBomb 이벤트·360 데이터를 결합한 VAEP 확장">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="home" href="./">김근우<span>데이터 포트폴리오</span></a>
+  <nav aria-label="프로젝트"><a href="baseball.html">야구 데이터 파이프라인</a><a href="thesis.html" aria-current="page">석사 논문</a><a href="bonbab.html">적립 앱 백엔드</a></nav>
+</header>
+<main class="page">
+  <article class="detail" id="thesis" aria-labelledby="thesis-h">
+    <h1 id="thesis-h">석사 논문: 트래킹 데이터로 확장한 축구 선수 평가 모델</h1>
+    <p class="kind">러프버러대학교 MSc Data Science 논문 "Improving and Evaluating Player Assessment Models"(First Class). Python, StatsBomb 이벤트·360 데이터, CatBoost, XGBoost.</p>
+
+    <div class="summary">
+      <p><b>무엇을</b> 축구의 행동 가치 지표 VAEP는 그동안 이벤트 데이터만으로 계산됐습니다. 여기에 StatsBomb 360 트래킹 데이터를 더해 공간 정보를 넣었습니다.</p>
+      <p><b>어떻게</b> 원본 이벤트 데이터와 360 데이터를 하나의 행동 데이터셋으로 합치는 재현 가능한 파이프라인을 만들고, 경기 단위 무결성 검사를 넣었습니다. 수비 라인 위치와 공 없는 움직임을 나타내는 공간 특성을 설계했습니다.</p>
+      <p><b>결과</b> 행동마다 이후 5개 행동 안에 득점·실점할 확률을 예측해 가치를 매기고, 2022 월드컵 선수·팀 평가와 xG 대비 비교를 만들었습니다.</p>
+    </div>
+
+    <div class="flow wide" aria-label="논문 데이터 흐름">
+      <div class="node"><b>수집 데이터</b>StatsBomb 이벤트 데이터<br>360 데이터(행동 시점의 선수 위치)</div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>통합</b>하나의 행동 데이터셋<br>경기 단위 무결성 검사<br>공간 특성 설계</div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>모델과 평가</b>득점·실점 확률 두 분류 모델<br>경기 단위 GroupKFold<br>처음 보는 대회로 검증</div>
+    </div>
+
+    <figure class="wide">
+      <p class="fig-title">모델 비교: 로그 손실 (낮을수록 좋음)</p>
+      <div class="chart" id="fig-logloss"></div>
+      <figcaption>로지스틱 회귀를 기준선으로 같은 조건에서 비교했고, 로그 손실을 주 기준으로 CatBoost를 골랐습니다. AUC는 득점 모델에서 XGBoost가 더 높았지만(0.866 대 0.851) 확률 자체가 정확해야 하는 지표라 로그 손실을 우선했습니다. 처음 보는 대회에서 CatBoost의 AUC는 득점 0.847, 실점 0.812였습니다.</figcaption>
+    </figure>
+
+    <figure class="wide">
+      <p class="fig-title">트래킹 특성을 뺐을 때와 넣었을 때 (AUC)</p>
+      <div class="chart" id="fig-ablation"></div>
+      <figcaption>같은 조건에서 트래킹 특성만 넣고 빼 비교했습니다. 차이는 작았고, 그때는 신뢰구간을 계산하지 않아 이 차이가 진짜인지 말할 수 없었습니다. 이 한계가 위 야구 프로젝트에서 투수 단위 부트스트랩 신뢰구간을 먼저 설계한 이유입니다.</figcaption>
+    </figure>
+  </article>
+<footer class="page">
+  <a href="./">전체 프로젝트로 돌아가기</a>
+</footer>
+</main>
+<script src="js/charts.js"></script>
+<script src="js/figures.js"></script>
+</body>
+</html>

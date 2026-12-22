@@ -4,8 +4,9 @@
   const c1 = Charts.css("--series-1"), c2 = Charts.css("--series-2"), cn = Charts.css("--neutral-mark");
   const pct = (v) => v.toFixed(2);
   const r3 = (v) => v.toFixed(3);
+  const draw = (fn, id, cfg) => { const host = document.getElementById(id); if (host) fn(host, cfg); };
 
-  Charts.bars(document.getElementById("fig-missing"), {
+  draw(Charts.bars, "fig-missing", {
     series: [{ name: "MLB 2026", color: c1 }, { name: "트리플A 2026", color: c2 }],
     rows: [
       { label: "구종", values: [0.37, 0.35] },
@@ -21,7 +22,7 @@
     max: 2, fmt: pct, tickFmt: (v) => v.toFixed(1) + "%", unit: "%", barH: 11, rowGap: 12,
   });
 
-  Charts.rangeDots(document.getElementById("fig-park"), {
+  draw(Charts.rangeDots, "fig-park", {
     rows: [
       { label: "멕시코시티 (MLB 2경기)", lo: -2.7, hi: -2.7, note: "임시 설치 장비의 측정 차이도 의심" },
       { label: "쿠어스 필드 (덴버)", lo: -1.0, hi: -1.0, note: "투수·구장 동시 추정 시 −1.34 ~ −1.46" },
@@ -34,7 +35,7 @@
     min: -3, max: 1, unit: "인치", ticks: [-3, -2, -1, 0, 1],
   });
 
-  Charts.bars(document.getElementById("fig-bug"), {
+  draw(Charts.bars, "fig-bug", {
     series: [{ name: "상관", color: c1 }],
     rows: [
       { label: "줄 순서로 붙였을 때", values: [0.396] },
@@ -43,7 +44,7 @@
     max: 0.5, fmt: r3, ticks: 5, tickFmt: (v) => v.toFixed(1), labelW: 150, barH: 16,
   });
 
-  Charts.bars(document.getElementById("fig-rel"), {
+  draw(Charts.bars, "fig-rel", {
     series: [
       { name: "스피드건 수준 모델", color: cn },
       { name: "트래킹 모델", color: c1 },
@@ -56,7 +57,7 @@
     max: 1, fmt: (v) => v.toFixed(2), tickFmt: (v) => v.toFixed(2), labelW: 90, barH: 14,
   });
 
-  Charts.forest(document.getElementById("fig-forest"), {
+  draw(Charts.forest, "fig-forest", {
     rows: [
       { label: "처음 모델, K-BB%, MLB", est: 0.128, lo: 0.044, hi: 0.221, sig: true },
       { label: "처음 모델, K-BB%, 트리플A", est: 0.113, lo: 0.051, hi: 0.173, sig: true },
@@ -70,7 +71,7 @@
     min: -0.1, max: 0.3, labelW: 230,
   });
 
-  Charts.bars(document.getElementById("fig-abs"), {
+  draw(Charts.bars, "fig-abs", {
     series: [{ name: "순위 상관", color: c1 }],
     rows: [
       { label: "위치 습관 지표", values: [0.360] },
@@ -79,7 +80,7 @@
     max: 0.5, fmt: r3, ticks: 5, tickFmt: (v) => v.toFixed(1), labelW: 150, barH: 16,
   });
 
-  Charts.bars(document.getElementById("fig-logloss"), {
+  draw(Charts.bars, "fig-logloss", {
     series: [{ name: "득점 모델", color: c1 }, { name: "실점 모델", color: c2 }],
     rows: [
       { label: "CatBoost (선택)", values: [0.0481, 0.0148] },
@@ -89,7 +90,7 @@
     max: 0.08, fmt: (v) => v.toFixed(4), tickFmt: (v) => v.toFixed(2), labelW: 170, barH: 13,
   });
 
-  Charts.dumbbell(document.getElementById("fig-ablation"), {
+  draw(Charts.dumbbell, "fig-ablation", {
     aName: "트래킹 특성 없음", bName: "트래킹 특성 포함",
     rows: [
       { label: "유로 2020, 득점", a: 0.7998, b: 0.8005 },

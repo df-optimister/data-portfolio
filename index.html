@@ -3,227 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>김근우 포트폴리오 — 트래킹 데이터 파이프라인과 검증</title>
-<meta name="description" content="공개 투구 트래킹 데이터 277만 건의 수집·적재·품질 검사·검증, 축구 트래킹 데이터 석사 논문, 적립 앱 백엔드">
+<title>김근우 데이터 포트폴리오</title>
+<meta name="description" content="공개 투구 트래킹 데이터 277만 건의 수집·전처리·품질 검사·검증, 축구 트래킹 데이터 석사 논문, 적립 앱 백엔드">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<div class="layout">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-duck" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M9 13l2 2 4-4"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6.8l3.2 4M7 17.2l3.2-4M14 12h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-6 4-11 8.5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/></symbol>
+    <symbol id="i-api" viewBox="0 0 24 24"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M6 17V11M11 17V5M16 17v-8"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h3l3-7 4 14 3-7h5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+  </defs>
+</svg>
 
-<aside class="rail">
-  <div class="who">김근우<span>데이터 엔지니어링 포트폴리오</span></div>
-  <nav aria-label="프로젝트">
-    <ol>
-      <li><a href="#baseball">야구 투구 데이터 파이프라인<small>개인 프로젝트, 공개 데이터</small></a></li>
-      <li><a href="#thesis">축구 트래킹 데이터 석사 논문<small>러프버러대학교 MSc Data Science</small></a></li>
-      <li><a href="#bonbab">적립 앱 백엔드 (BONBAB)<small>런던 한식당 클라이언트 프로젝트</small></a></li>
-    </ol>
-  </nav>
-  <p class="rail-note">직무 관련도가 높은 순서로 실었습니다. 모든 수치는 각 프로젝트의 작업 기록과 결과 보고서에서 가져왔습니다.</p>
-</aside>
+<header class="top">
+  <a class="home" href="./" aria-current="page">김근우<span>데이터 포트폴리오</span></a>
+  <nav aria-label="프로젝트"><a href="baseball.html">야구 데이터 파이프라인</a><a href="thesis.html">석사 논문</a><a href="bonbab.html">적립 앱 백엔드</a></nav>
+</header>
 
-<main>
-  <h1>트래킹 데이터를 모으고, 검사하고, 믿을 수 있는지 확인한 기록</h1>
-  <p class="lede">분석 결과보다 먼저 데이터가 맞는지를 확인하는 일을 해 왔습니다. 아래 세 프로젝트는 데이터 수집·적재·품질 관리, 검증, 데이터베이스와 백엔드를 각각 보여 줍니다.</p>
-
-  <figure class="ledger wide" aria-labelledby="ledger-cap">
-    <ol>
-      <li><span class="step">원천</span><span class="num">2종</span><span class="what">Statcast CSV(날짜별)<br>MLB Stats API JSON</span></li>
-      <li><span class="step">적재</span><span class="num">2,772,133</span><span class="what">DuckDB 투구 테이블 행<br>+ 경기 9,360, 선수 3,200</span></li>
-      <li><span class="step">완결성</span><span class="num">9,314경기</span><span class="what">일정상 완료 경기<br>전부 수집, 초과 0</span></li>
-      <li><span class="step">중복</span><span class="num">0건</span><span class="what">경기·타석·투구 번호<br>복합 키 기준</span></li>
-      <li><span class="step">검증</span><span class="num">2,000회</span><span class="what">투수 단위<br>부트스트랩 95% 구간</span></li>
-      <li><span class="step">재판정</span><span class="num">367,582구</span><span class="what">KBO 2026 ABS 존으로<br>다시 판정</span></li>
-    </ol>
-    <figcaption id="ledger-cap">야구 투구 데이터 프로젝트의 흐름. 원천 데이터에서 검증까지 각 단계에서 확인한 숫자입니다.</figcaption>
-  </figure>
-
-  <h3 style="margin-top:3rem">데이터 엔지니어 업무와 이 포트폴리오</h3>
-  <table class="map">
-    <thead><tr><th>업무</th><th>보여 주는 곳</th></tr></thead>
-    <tbody>
-      <tr><td>트래킹 데이터 수집·가공·품질 관리</td><td><a href="#b-collect">야구: 수집과 적재</a>, <a href="#b-quality">품질 검사</a></td></tr>
-      <tr><td>경기·선수·트래킹 데이터 통합 파이프라인</td><td><a href="#b-collect">야구: 투구·경기·선수 3개 테이블</a>, <a href="#thesis">논문: 이벤트 + 360 데이터 통합</a></td></tr>
-      <tr><td>데이터 표준화·품질 관리 체계</td><td><a href="#b-quality">야구: 완결성·중복·누락·구장 편향 검사</a>, <a href="#b-bug">캐시 버그와 테스트</a></td></tr>
-      <tr><td>데이터베이스 운영, API·백엔드</td><td><a href="#bonbab">BONBAB: PostgreSQL 스키마·권한·서버 함수·보안 점검</a></td></tr>
-      <tr><td>현업 요구를 기술로 해결</td><td><a href="#bonbab">BONBAB: 종이 쿠폰 문제에서 시작한 앱</a>, <a href="#b-analysis">야구: 코칭스태프용 리포트</a></td></tr>
-    </tbody>
-  </table>
-
-  <!-- ================= 1. BASEBALL ================= -->
-  <section class="project" id="baseball" aria-labelledby="baseball-h">
-    <h2 id="baseball-h">야구 투구 데이터 파이프라인과 투구 가치 검증</h2>
-    <p class="kind">개인 프로젝트. MLB와 트리플A 2025–2026 공개 데이터, Python, DuckDB(SQL), CatBoost, pytest.</p>
-
-    <div class="summary">
-      <p><b>무엇을</b> 공개 투구 트래킹 데이터 277만 건을 모아 DuckDB에 적재하고, 품질을 검사한 뒤 투구 하나하나의 득점 가치를 매기는 모델을 만들었습니다.</p>
-      <p><b>왜</b> 석사 논문에서 풀지 못한 질문, "트래킹 정보를 더하면 선수 평가가 정말 나아지는가, 우연은 아닌가"를 다시 확인하기 위해서입니다.</p>
-      <p><b>결과</b> 모든 차이에 신뢰구간을 붙여 어디서 유의하고 어디서 아닌지를 가렸고, 같은 투구를 KBO 2026 ABS 존으로 다시 판정해 투수별 득실로 바꿨습니다.</p>
-    </div>
-
-    <h3 id="b-collect">수집과 적재</h3>
-    <ul class="tight">
-      <li>Baseball Savant의 Statcast CSV를 <b>날짜 단위로 요청</b>하고 날짜별로 로컬에 캐시했습니다. 서버에 부담을 주지 않도록 요청 사이 2초를 두었고, 실패한 요청은 최대 5번까지 간격을 늘려 다시 시도합니다. MLB와 트리플A 두 시즌을 모으는 데 약 4시간이 걸렸습니다.</li>
-      <li>MLB Stats API의 JSON에서 경기 일정과 실제 구장, 선수의 키·투구 손·생년월일을 받았습니다.</li>
-      <li>DuckDB에 <b>투구</b>(2,772,133행, 공 하나가 한 행, 리그 구분과 원본 파일명 기록), <b>경기</b>(9,360행), <b>선수</b>(3,200행, 키 누락 0) 세 테이블로 적재했습니다. 적재에 373초가 걸렸습니다.</li>
-      <li>열 자료형은 첫 파일만 보고 정하지 않고 모든 값을 검사해 정했습니다. 처음에는 파일 672개를 한꺼번에 열다가 메모리가 부족했고, 모든 파일의 헤더가 같다는 것을 확인한 뒤 그 단계를 뺐습니다.</li>
-    </ul>
-
-    <h3 id="b-quality">품질 검사: 지우지 않고 표시하고, 원인을 찾는다</h3>
-    <div class="strip">
-      <div><b>100%</b><span>일정상 완료된 정규시즌 9,314경기 전부 수집, 일정에 없는 경기 0</span></div>
-      <div><b>0건</b><span>(game_pk, at_bat_number, pitch_number) 중복</span></div>
-      <div><b>0.3–0.7%</b><span>트래킹 열의 빈값 비율. 공 하나라도 빈 칸이 있는 투구는 0.45%</span></div>
-    </div>
-    <p>규칙에 걸린 값을 바로 지우지 않았습니다. 구속 40mph 미만 투구 1,172개 가운데 1,163개는 측정 오류가 아니라 <b>야수가 마운드에 오른 경우</b>였습니다. 검사는 표시만 하고, 모델에서 뺄 규칙은 원인을 확인한 뒤 따로 정했습니다.</p>
-
-    <figure class="wide">
-      <p class="fig-title">열별 빈값 비율, 2026 시즌</p>
-      <div class="chart" id="fig-missing"></div>
-      <figcaption>트리플A는 회전수·회전축(1.6%)과 팔 각도(1.3%)의 빈값이 MLB보다 많았습니다. 모델은 빈값을 그대로 다룰 수 있는 CatBoost를 써서 행을 버리지 않았습니다.</figcaption>
-    </figure>
-
-    <figure class="wide">
-      <p class="fig-title">구장별 수직 무브먼트 차이 (같은 투수·구종·시즌 평균 대비, 인치)</p>
-      <div class="chart" id="fig-park"></div>
-      <figcaption>측정 편향을 찾으려고 구장마다 같은 투수·같은 구종의 평균과 비교했더니, 공기가 희박한 고지대 구장에서 공이 덜 휘는 알려진 물리 현상이 다시 드러났습니다. 검사 방법이 맞게 작동한다는 근거이기도 합니다. 투수와 구장을 동시에 추정하면 쿠어스 필드는 −1.34~−1.46인치로 더 커서, 개선 모델에는 구장 보정 무브먼트를 넣었습니다. 이 과정에서 제 검사 코드의 좌우 부호 오류도 찾아 고치고 테스트를 추가했습니다.</figcaption>
-    </figure>
-
-    <h3 id="b-bug">캐시 버그: 결과가 좋아 보이는 쪽으로 틀렸다</h3>
-    <p>계산해 둔 심판 판정 확률을 투구 테이블에 <b>줄 순서로</b> 다시 붙였는데, DuckDB는 같은 쿼리라도 줄 순서를 보장하지 않습니다. 그 결과 한 해에서 다음 해로 이어지는 상관이 0.239여야 할 것이 0.396으로 나왔습니다. 같은 계산의 탐색용 결과와 정식 결과가 다르다는 것을 보고 멈춰서 원인을 추적했습니다.</p>
-    <figure class="wide">
-      <div class="chart" id="fig-bug"></div>
-    </figure>
-    <ul class="tight">
-      <li>줄 순서 대신 <b>투구 식별 키로 병합</b>하고, 짝이 맞지 않는 행이 하나라도 있으면 오류를 내게 했습니다.</li>
-      <li>쿼리에 ORDER BY를 넣고, 순서를 뒤집은 캐시로 확인하는 테스트를 추가했습니다.</li>
-      <li>캐시를 지우고 다시 계산한 뒤, 두 번 실행한 결과가 완전히 같은지 확인했습니다.</li>
-      <li>프로젝트 전체에 pytest 테스트 90개가 있습니다. 궤적 손계산, 스트라이크 존 경계, 가치 부호, 부트스트랩, 캐시 키 정렬을 확인합니다.</li>
-    </ul>
-
-    <h3 id="b-analysis">분석과 검증</h3>
-    <p>구종·구속·위치만 쓰는 모델(스피드건 수준)과, 여기에 회전·무브먼트·릴리스·팔 각도 같은 트래킹 정보를 더한 모델을 비교했습니다. 점수를 매길 투수는 학습에서 보지 않도록 <b>투수 단위로 나눠 교차검증</b>했고, 모든 차이에 투수 단위 부트스트랩 2,000회로 95% 신뢰구간을 붙였습니다.</p>
-
-    <figure class="wide">
-      <p class="fig-title">1,000구 시점의 점수 신뢰도 (같은 투수를 반으로 나눴을 때 두 점수의 일치도)</p>
-      <div class="chart" id="fig-rel"></div>
-      <figcaption>모델 점수는 실제 결과 평균보다 훨씬 빨리 안정됩니다. 실제 결과는 운의 영향이 커서 1,000구가 지나도 0.3 언저리입니다.</figcaption>
-    </figure>
-
-    <figure class="wide">
-      <p class="fig-title">트래킹 정보를 더했을 때 다음 시즌 예측력의 변화 (상관계수 차이, 95% 신뢰구간)</p>
-      <div class="chart" id="fig-forest"></div>
-      <figcaption>파란 점은 신뢰구간이 0을 넘지 않아 유의한 차이, 회색 점은 유의하지 않은 차이입니다. 처음 모델에서는 MLB 다음 시즌 득점가치 예측이 +0.037로 유의하지 않았습니다. 오차를 나눠 보니 약 90%가 타구가 나온 공(전체의 17%)에서 생겼고, 정답에서 타구 결과의 운을 걷어낸 개선 모델에서 MLB 다음 시즌 득점가치 예측이 0.299에서 0.356으로 올랐습니다. 개선 모델 행(*)은 데이터를 본 뒤 정한 규칙으로 이상치 투수 7명을 뺀 결과이며, 전체 투수로는 개선 전후 차이가 유의하지 않았습니다. 효과의 상당 부분은 새 특성보다 정답을 깨끗하게 만든 데서 왔습니다.</figcaption>
-    </figure>
-
-    <p>같은 공도 리그 규칙이 다르면 가치가 달라집니다. 2025년 MLB에서 사람 심판이 판정한 투구 367,582개의 궤적으로 홈플레이트 중간면과 끝면을 지나는 위치를 계산하고, 타자별 등록 신장으로 KBO 2026 ABS 존을 적용해 다시 판정했습니다. <b>91.8%는 판정이 같았고</b>, 가장 큰 변화는 낮은 공 9,775개가 스트라이크에서 볼로 바뀐 것이었습니다. 그중 44%는 중간면에서는 존 안이었지만 홈플레이트를 지나며 떨어져 끝면에서 존을 벗어난 공이었습니다.</p>
-
-    <figure class="wide">
-      <img src="img/abs_boundary.png" alt="KBO 하단선으로부터 공 높이별 스트라이크 판정 비율. MLB 사람 심판은 하단선 아래 4인치부터 점점 오르는 완만한 곡선, KBO ABS는 하단선 1~2인치 위에서 0%에서 100%로 급격히 바뀐다." loading="lazy">
-      <figcaption>낮은 공의 스트라이크 비율. 사람 심판은 경계가 흐릿하고, ABS는 하단선 바로 위에서도 0%입니다. 끝면에서 공이 평균 2인치 더 떨어지기 때문입니다.</figcaption>
-    </figure>
-
-    <figure class="wide">
-      <p class="fig-title">다음 시즌 ABS 득실을 얼마나 맞혔나 (순위 상관)</p>
-      <div class="chart" id="fig-abs"></div>
-      <figcaption>한 시즌의 ABS 득실은 운이 커서 해마다 순위 상관이 0.21에 그쳤습니다. 투수가 존 경계 근처에 던지는 위치 습관으로 만든 지표가 다음 시즌 득실을 더 잘 맞혔습니다(차이 +0.148, 95% 구간 [+0.043, +0.256]). 심판 판정이 필요 없어 트리플A 투수에게도 계산할 수 있습니다.</figcaption>
-    </figure>
-
-    <p>결과는 코칭스태프가 전문 용어 없이 읽을 수 있는 3쪽 분량의 한국어 스카우팅 리포트로 정리했습니다. 트리플A 선발투수 후보 513명에서 모델이 믿을 수 없는 유형 28명을 먼저 빼고, 표본 크기로 보정한 구위 점수로 순위를 매겼습니다. ABS 효과는 구위 점수 차이의 약 9분의 1이라 순위를 뒤집기보다 비슷한 후보를 가르는 정보로 썼습니다.</p>
-
-    <div class="limits">
-      <p><b>한계.</b> 기존 지표를 이겼다고 말하지 않습니다. 처음 모델에서 MLB 다음 시즌 K-BB%를 가장 잘 맞힌 것은 전 시즌 K-BB% 자체였습니다(0.54 대 0.43). 트리플A 점수는 순위용이고(다음 시즌 득점가치 예측 상관 0.16), 구장 효과, KBO 타자 수준과 공인구, 투수가 새 존에 적응하는 정도는 반영하지 못했습니다. KBO 규정에서 공이 존에 걸치기만 해도 스트라이크인지 확인하지 못해 두 기준을 모두 계산했고, 두 기준이 같은 결론만 썼습니다.</p>
-      <p><b>다음 단계.</b> 실제 구장 데이터로 구장 보정을 하고, KBO 트래킹 데이터로 같은 검증을 반복해 ABS 존 기준과 투수의 적응을 확인하는 것입니다.</p>
+<main class="page">
+  <section class="profile" aria-label="프로필">
+    <img class="photo" src="img/profile.jpg" alt="김근우 증명사진" width="500" height="600">
+    <div>
+      <p class="name">김근우</p>
+      <p class="role">MSc Data Science, Loughborough University</p>
+      <ul class="contact">
+        <li><a href="mailto:keunwookim08@gmail.com"><svg><use href="#i-mail"/></svg>keunwookim08@gmail.com</a></li>
+        <li><a href="https://github.com/df-optimister"><svg><use href="#i-git"/></svg>github.com/df-optimister</a></li>
+        <li><a href="https://linkedin.com/in/keunwoo-kim-78138820b"><svg><use href="#i-link"/></svg>linkedin.com/in/keunwoo-kim-78138820b</a></li>
+      </ul>
     </div>
   </section>
 
-  <!-- ================= 2. THESIS ================= -->
-  <section class="project" id="thesis" aria-labelledby="thesis-h">
-    <h2 id="thesis-h">석사 논문: 트래킹 데이터로 확장한 축구 선수 평가 모델</h2>
-    <p class="kind">러프버러대학교 MSc Data Science 논문 "Improving and Evaluating Player Assessment Models"(First Class). Python, StatsBomb 이벤트·360 데이터, CatBoost, XGBoost.</p>
+  <h1>트래킹 데이터를 모으고, 검사하고,<br>믿을 수 있는지 확인합니다</h1>
+  <p class="lede">분석 결과보다 먼저 데이터가 맞는지를 확인하는 일을 해 왔습니다. 각 프로젝트를 누르면 과정과 그래프를 자세히 볼 수 있습니다.</p>
 
-    <div class="summary">
-      <p><b>무엇을</b> 축구의 행동 가치 지표 VAEP는 그동안 이벤트 데이터만으로 계산됐습니다. 여기에 StatsBomb 360 트래킹 데이터를 더해 공간 정보를 넣었습니다.</p>
-      <p><b>어떻게</b> 원본 이벤트 데이터와 360 데이터를 하나의 행동 데이터셋으로 합치는 재현 가능한 파이프라인을 만들고, 경기 단위 무결성 검사를 넣었습니다. 수비 라인 위치와 공 없는 움직임을 나타내는 공간 특성을 설계했습니다.</p>
-      <p><b>결과</b> 행동마다 이후 5개 행동 안에 득점·실점할 확률을 예측해 가치를 매기고, 2022 월드컵 선수·팀 평가와 xG 대비 비교를 만들었습니다.</p>
-    </div>
-
-    <div class="flow wide" aria-label="논문 데이터 흐름">
-      <div class="node"><b>원천</b>StatsBomb 이벤트 데이터<br>360 데이터(행동 시점의 선수 위치)</div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><b>통합</b>하나의 행동 데이터셋<br>경기 단위 무결성 검사<br>공간 특성 설계</div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><b>모델과 평가</b>득점·실점 확률 두 분류 모델<br>경기 단위 GroupKFold<br>처음 보는 대회로 검증</div>
-    </div>
-
-    <figure class="wide">
-      <p class="fig-title">모델 비교: 로그 손실 (낮을수록 좋음)</p>
-      <div class="chart" id="fig-logloss"></div>
-      <figcaption>로지스틱 회귀를 기준선으로 같은 조건에서 비교했고, 로그 손실을 주 기준으로 CatBoost를 골랐습니다. AUC는 득점 모델에서 XGBoost가 더 높았지만(0.866 대 0.851) 확률 자체가 정확해야 하는 지표라 로그 손실을 우선했습니다. 처음 보는 대회에서 CatBoost의 AUC는 득점 0.847, 실점 0.812였습니다.</figcaption>
-    </figure>
-
-    <figure class="wide">
-      <p class="fig-title">트래킹 특성을 뺐을 때와 넣었을 때 (AUC)</p>
-      <div class="chart" id="fig-ablation"></div>
-      <figcaption>같은 조건에서 트래킹 특성만 넣고 빼 비교했습니다. 차이는 작았고, 그때는 신뢰구간을 계산하지 않아 이 차이가 진짜인지 말할 수 없었습니다. 이 한계가 위 야구 프로젝트에서 투수 단위 부트스트랩 신뢰구간을 먼저 설계한 이유입니다.</figcaption>
-    </figure>
+  <section class="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">툴키트</h2>
+    <p class="sub">데이터를 모으고 정리하고, 검증하고, 서비스로 내보낼 때 쓰는 도구입니다.</p>
+    <ul class="chips">
+      <li><svg><use href="#i-code"/></svg>Python</li>
+      <li><svg><use href="#i-db"/></svg>SQL</li>
+      <li><svg><use href="#i-db"/></svg>PostgreSQL</li>
+      <li><svg><use href="#i-duck"/></svg>DuckDB</li>
+      <li><svg><use href="#i-table"/></svg>pandas</li>
+      <li><svg><use href="#i-api"/></svg>REST API 수집</li>
+      <li><svg><use href="#i-server"/></svg>Supabase</li>
+      <li><svg><use href="#i-shield"/></svg>권한·RLS 설계</li>
+      <li><svg><use href="#i-model"/></svg>CatBoost·XGBoost</li>
+      <li><svg><use href="#i-wave"/></svg>scikit-learn</li>
+      <li><svg><use href="#i-check"/></svg>pytest</li>
+      <li><svg><use href="#i-git"/></svg>Git</li>
+      <li><svg><use href="#i-chart"/></svg>Matplotlib·Tableau</li>
+    </ul>
   </section>
 
-  <!-- ================= 3. BONBAB ================= -->
-  <section class="project" id="bonbab" aria-labelledby="bonbab-h">
-    <h2 id="bonbab-h">적립 앱 백엔드: 데이터베이스 설계, 권한, 보안 점검</h2>
-    <p class="kind">BONBAB(런던 한식당) 클라이언트 프로젝트. 요구사항부터 설계, 개발, 기기 테스트까지 혼자 맡았습니다. Supabase(PostgreSQL), PL/pgSQL, Edge Functions.</p>
+  <section class="projects" aria-labelledby="proj-h">
+    <h2 id="proj-h">프로젝트</h2>
 
-    <div class="summary">
-      <p><b>현장의 문제</b> 매장에서 아르바이트를 하며 보니 손님들이 종이 스탬프 쿠폰을 잃어버리거나 챙기지 않아 매번 새로 받거나 아예 받지 않았습니다. 보상을 받는 손님도, 쌓이는 충성도도 적었고 인쇄 비용은 계속 들었습니다.</p>
-      <p><b>해결</b> 디지털 적립 앱을 직접 제안했고, 매장 방문 하나하나가 분석할 수 있는 기록이 되도록 스키마와 서버 쪽 로직을 설계했습니다.</p>
-      <p><b>상태</b> 개발을 마친 뒤 가격·계약 논의에서 업주가 마음을 바꿔 계약이 성사되지 않았고, 앱은 출시되지 않았습니다. 고객 데이터를 저장하도록 설계했지만 실제 고객 데이터를 다룬 적은 없습니다.</p>
-    </div>
+    <a class="proj" href="baseball.html">
+      <div class="proj-head">
+        <h3>야구 투구 데이터 파이프라인과 투구 가치 검증</h3>
+        <p>공개 투구 트래킹 데이터를 모아 데이터베이스로 정리하고, 빠진 경기·중복·빈값을 검사한 뒤, 트래킹 정보가 투수 평가를 정말 낫게 하는지 오차 범위까지 붙여 확인했습니다.</p>
+        <p class="meta">개인 프로젝트, MLB·트리플A 공개 데이터</p>
+      </div>
+      <dl class="stats">
+        <div><dt>정리한 투구 데이터</dt><dd>277만 건</dd></div>
+        <div><dt>빠진 경기, 중복 투구</dt><dd>0, 0</dd></div>
+        <div><dt>KBO 기준으로 다시 판정</dt><dd>367,582구</dd></div>
+        <div><dt>자동 테스트</dt><dd>90개</dd></div>
+      </dl>
+      <ul class="chips small" aria-label="사용 도구">
+        <li><svg><use href="#i-code"/></svg>Python</li><li><svg><use href="#i-duck"/></svg>DuckDB</li><li><svg><use href="#i-api"/></svg>REST API 수집</li><li><svg><use href="#i-model"/></svg>CatBoost</li><li><svg><use href="#i-check"/></svg>pytest</li>
+      </ul>
+      <span class="more">자세히 보기</span>
+    </a>
 
-    <div class="flow wide" aria-label="앱 구조">
-      <div class="node"><b>앱</b>QR 스캔, 스탬프 카드<br>회원가입·탈퇴</div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><b>서버 함수</b>Postgres 함수(add_stamp 등)<br>Supabase Edge Functions<br>스탬프 판정은 서버에서</div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><b>PostgreSQL</b>방문·스탬프 기록 테이블<br>테이블 GRANT + 행 단위 보안(RLS)<br>사용자별 데이터 격리</div>
-    </div>
+    <a class="proj" href="thesis.html">
+      <div class="proj-head">
+        <h3>석사 논문: 트래킹 데이터로 확장한 축구 선수 평가 모델</h3>
+        <p>이벤트 데이터만 쓰던 선수 가치 지표에 선수 위치 데이터를 결합하는 파이프라인을 만들고, 모델 세 가지를 같은 조건에서 비교했습니다.</p>
+        <p class="meta">러프버러대학교 MSc Data Science</p>
+      </div>
+      <dl class="stats">
+        <div><dt>논문 성적</dt><dd>First Class</dd></div>
+        <div><dt>같은 조건에서 비교한 모델</dt><dd>3종</dd></div>
+        <div><dt>처음 보는 대회에서의 AUC</dt><dd>0.847</dd></div>
+      </dl>
+      <ul class="chips small" aria-label="사용 도구">
+        <li><svg><use href="#i-code"/></svg>Python</li><li><svg><use href="#i-table"/></svg>pandas</li><li><svg><use href="#i-model"/></svg>CatBoost·XGBoost</li><li><svg><use href="#i-wave"/></svg>scikit-learn</li>
+      </ul>
+      <span class="more">자세히 보기</span>
+    </a>
 
-    <h3>권한 버그: RLS보다 먼저 막히는 층</h3>
-    <p>RLS 정책이 맞는데도 넣은 데이터가 비어 보이고 "permission denied for table" 오류가 반복됐습니다. 원인은 RLS 이전에 평가되는 별도의 권한 층, 테이블 단위 GRANT가 빠진 것이었습니다. 같은 원인이 알림 테이블과 핵심 고객 기록에서 다시 나타나, 해결 방법을 문서로 남겨 두 번째에는 훨씬 빨리 잡았습니다.</p>
-    <div class="layers wide">
-      <div><b>1. 테이블 GRANT</b><span>이 역할이 테이블에 접근할 수 있는가 — <span class="bad">여기가 빠져 있었다</span></span></div>
-      <div><b>2. 행 단위 보안(RLS)</b><span>접근할 수 있다면, 어떤 행을 볼 수 있는가 — 정책은 맞았다</span></div>
-      <div><b>3. 결과</b><span>1에서 막히면 2는 평가조차 되지 않아, 정책을 아무리 고쳐도 빈 결과가 나온다</span></div>
-    </div>
+    <a class="proj" href="bonbab.html">
+      <div class="proj-head">
+        <h3>적립 앱 백엔드: 데이터베이스 설계, 권한, 보안 점검</h3>
+        <p>런던 한식당에서 일하며 본 종이 쿠폰 문제를 앱으로 풀었습니다. 방문 하나하나가 기록되도록 데이터베이스와 서버 로직을 설계하고, 보안 문제를 직접 공격해 보며 고쳤습니다.</p>
+        <p class="meta">클라이언트 프로젝트, 개발 완료 후 계약 불발로 미출시</p>
+      </div>
+      <dl class="stats">
+        <div><dt>찾아서 고친 보안 문제</dt><dd>14건</dd></div>
+        <div><dt>동시에 들어온 두 요청 중 성공</dt><dd>1건</dd></div>
+        <div><dt>설계부터 테스트까지</dt><dd>혼자</dd></div>
+      </dl>
+      <ul class="chips small" aria-label="사용 도구">
+        <li><svg><use href="#i-db"/></svg>PostgreSQL</li><li><svg><use href="#i-server"/></svg>Supabase</li><li><svg><use href="#i-shield"/></svg>권한·RLS 설계</li>
+      </ul>
+      <span class="more">자세히 보기</span>
+    </a>
+  </section>
 
-    <h3>보안 점검: 고치고, 직접 공격해서 확인했다</h3>
-    <p>앱 스토어 제출에 앞서 자동 점검 도구로 코드를 훑고, 찾은 항목을 실제 코드와 대조해 확인한 14건을 모두 고쳤습니다. 고친 뒤에는 일회용 테스트 계정으로 실제 API에 공격 시나리오를 재현해 확인하고 계정을 지웠습니다.</p>
-    <table class="tests wide">
-      <thead><tr><th>시나리오</th><th>고친 것</th><th>확인 결과</th></tr></thead>
+  <section class="map-sec" aria-labelledby="map-h">
+    <h2 id="map-h">데이터 엔지니어 업무와 연결</h2>
+    <table class="map">
+      <thead><tr><th>업무</th><th>보여 주는 곳</th></tr></thead>
       <tbody>
-        <tr><td>스캔 없이 스탬프 함수를 직접 호출해 위조</td><td>스캔한 QR 값이 서버의 매장 값과 일치할 때만 적립</td><td>거부됨</td></tr>
-        <tr><td>같은 손님이 동시에 두 번 호출</td><td>손님 단위 트랜잭션 잠금(pg_advisory_xact_lock)으로 순서대로 처리</td><td>하루 한도에서 정확히 한 번만 성공</td></tr>
-        <tr><td>틀린 현재 비밀번호로 비밀번호·이메일 변경, 탈퇴</td><td>민감한 변경 전 서버에서 다시 인증</td><td>401로 거부, 맞는 비밀번호로는 성공</td></tr>
+        <tr><td>트래킹 데이터 수집·가공·품질 관리</td><td><a href="baseball.html#b-collect">야구: 데이터 수집과 전처리</a>, <a href="baseball.html#b-quality">품질 검사</a></td></tr>
+        <tr><td>경기·선수·트래킹 데이터 통합</td><td><a href="baseball.html#b-collect">야구: 투구·경기·선수 3개 테이블</a>, <a href="thesis.html">논문: 이벤트 + 위치 데이터 결합</a></td></tr>
+        <tr><td>데이터 품질 관리 체계</td><td><a href="baseball.html#b-quality">야구: 빠진 경기·중복·빈값·구장 편향 검사</a>, <a href="baseball.html#b-bug">캐시 버그와 테스트</a></td></tr>
+        <tr><td>데이터베이스, API·백엔드</td><td><a href="bonbab.html">적립 앱: PostgreSQL 설계·권한·서버 함수·보안 점검</a></td></tr>
+        <tr><td>현업 요구를 기술로 해결</td><td><a href="bonbab.html">적립 앱: 종이 쿠폰 문제에서 시작</a>, <a href="baseball.html#b-analysis">야구: 코칭스태프용 리포트</a></td></tr>
       </tbody>
     </table>
-    <p style="margin-top:1rem">남은 한계도 기록했습니다. QR 값이 앱 안의 고정 문자열이라 추출하면 재사용할 수 있어 완전한 위조 방지는 아닙니다. 서버가 발급하고 시간마다 바뀌는 코드가 필요하다고 남겼고, 만들지는 않았습니다.</p>
-
-    <h3>개인정보 설계</h3>
-    <ul class="tight">
-      <li>영국 GDPR의 특수 범주 데이터인 민족 정보는 가입 항목에서 뺐습니다.</li>
-      <li>분석 추적은 기본값을 꺼 둔 옵트인으로 했고, 특권 자격 증명은 앱에 두지 않았습니다.</li>
-      <li>애플·구글 스토어 요건에 맞춰 두 단계 탈퇴 절차를 만들고, 탈퇴 사유는 익명으로 기록했습니다.</li>
-    </ul>
-    <p>관계형 데이터베이스와 실제 고객의 개인정보를 담을 시스템을 처음 직접 만든 프로젝트였습니다. 먼저 동작하게 만들고, 동작한 뒤 위에서부터 다시 읽으며 구조를 익히는 방식으로 진행했습니다.</p>
   </section>
 
-  <footer class="page">
-    김근우. 러프버러대학교 MSc Data Science, 코번트리대학교 BA Sport Management. 야구 프로젝트는 공개 데이터(Baseball Savant, MLB Stats API)만 사용했습니다.
-  </footer>
 </main>
-</div>
-
-<script src="js/charts.js"></script>
-<script src="js/figures.js"></script>
 </body>
 </html>
