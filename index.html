@@ -78,12 +78,10 @@
         <p>공개 투구 트래킹 데이터를 모아 데이터베이스로 정리하고, 빠진 경기·중복·빈값을 검사한 뒤, 트래킹 정보가 투수 평가를 정말 낫게 하는지 오차 범위까지 붙여 확인했습니다.</p>
         <p class="meta">개인 프로젝트, MLB·트리플A 공개 데이터</p>
       </div>
-      <dl class="stats">
-        <div><dt>정리한 투구 데이터</dt><dd>277만 건</dd></div>
-        <div><dt>빠진 경기, 중복 투구</dt><dd>0, 0</dd></div>
-        <div><dt>KBO 기준으로 다시 판정</dt><dd>367,582구</dd></div>
-        <div><dt>자동 테스트</dt><dd>90개</dd></div>
-      </dl>
+      <div class="outcome">
+        <div><p class="o-h">결과</p><ul><li>타구 결과의 운을 걷어낸 개선 모델로 다음 시즌 득점가치 예측 상관 <b>0.299 → 0.356</b></li><li>투구 위치 습관 지표로 다음 시즌 ABS 득실 예측 순위 상관 <b>0.21 → 0.36</b></li><li>MLB 투구 367,582개를 KBO 2026 ABS 기준으로 다시 판정: <b>91.8%</b>는 같고 낮은 스트라이크 9,775개가 볼로 바뀜</li></ul></div>
+        <div class="o-lim"><p class="o-h">한계</p><ul><li>트래킹 정보만 더한 처음 모델은 득점가치 예측 개선(+0.037)이 유의하지 않았습니다</li><li>0.356은 이상치 투수 7명을 뺀 결과로, 전체 투수로는 개선이 유의하지 않았습니다</li><li>구장 효과, KBO 타자 수준과 공인구는 반영하지 못했습니다</li></ul></div>
+      </div>
       <ul class="chips small" aria-label="사용 도구">
         <li><svg><use href="#i-code"/></svg>Python</li><li><svg><use href="#i-duck"/></svg>DuckDB</li><li><svg><use href="#i-api"/></svg>REST API 수집</li><li><svg><use href="#i-model"/></svg>CatBoost</li><li><svg><use href="#i-check"/></svg>pytest</li>
       </ul>
@@ -96,11 +94,10 @@
         <p>이벤트 데이터만 쓰던 선수 가치 지표에 선수 위치 데이터를 결합하는 파이프라인을 만들고, 모델 세 가지를 같은 조건에서 비교했습니다.</p>
         <p class="meta">러프버러대학교 MSc Data Science</p>
       </div>
-      <dl class="stats">
-        <div><dt>논문 성적</dt><dd>First Class</dd></div>
-        <div><dt>같은 조건에서 비교한 모델</dt><dd>3종</dd></div>
-        <div><dt>처음 보는 대회에서의 AUC</dt><dd>0.847</dd></div>
-      </dl>
+      <div class="outcome">
+        <div><p class="o-h">결과</p><ul><li>처음 보는 대회에서 CatBoost AUC <b>득점 0.847, 실점 0.812</b></li><li>수비 라인·공 없는 움직임 같은 공간 특성을 더하면 성능이 <b>소폭 개선</b></li></ul></div>
+        <div class="o-lim"><p class="o-h">한계</p><ul><li>신뢰구간과 유의성 검정을 하지 않아, 개선이 우연이 아닌지 확인하지 못했습니다</li><li>이 한계를 야구 프로젝트에서 투수 단위 부트스트랩으로 보완했습니다</li></ul></div>
+      </div>
       <ul class="chips small" aria-label="사용 도구">
         <li><svg><use href="#i-code"/></svg>Python</li><li><svg><use href="#i-table"/></svg>pandas</li><li><svg><use href="#i-model"/></svg>CatBoost·XGBoost</li><li><svg><use href="#i-wave"/></svg>scikit-learn</li>
       </ul>
@@ -111,13 +108,12 @@
       <div class="proj-head">
         <h3>적립 앱 백엔드: 데이터베이스 설계, 권한, 보안 점검</h3>
         <p>런던 한식당에서 일하며 본 종이 쿠폰 문제를 앱으로 풀었습니다. 방문 하나하나가 기록되도록 데이터베이스와 서버 로직을 설계하고, 보안 문제를 직접 공격해 보며 고쳤습니다.</p>
-        <p class="meta">클라이언트 프로젝트, 개발 완료 후 계약 불발로 미출시</p>
+        <p class="meta">클라이언트 프로젝트, 설계부터 테스트까지 혼자 진행</p>
       </div>
-      <dl class="stats">
-        <div><dt>찾아서 고친 보안 문제</dt><dd>14건</dd></div>
-        <div><dt>동시에 들어온 두 요청 중 성공</dt><dd>1건</dd></div>
-        <div><dt>설계부터 테스트까지</dt><dd>혼자</dd></div>
-      </dl>
+      <div class="outcome">
+        <div><p class="o-h">결과</p><ul><li>보안 점검에서 확인한 문제 <b>14건을 모두 수정</b></li><li>스캔 없이 적립 함수를 직접 호출하면 <b>요청 거부</b>: QR 값이 일치할 때만 적립되도록 수정</li><li>같은 손님의 동시 요청 두 번은 <b>한 번만 적립</b>: 손님별 잠금으로 차례 처리</li></ul></div>
+        <div class="o-lim"><p class="o-h">한계</p><ul><li>QR 값이 앱 안의 고정 문자열이라 추출하면 재사용할 수 있어, 완전한 위조 방지는 아닙니다</li><li>계약이 성사되지 않아 출시되지 않았고, 실제 고객 데이터를 다룬 적은 없습니다</li></ul></div>
+      </div>
       <ul class="chips small" aria-label="사용 도구">
         <li><svg><use href="#i-db"/></svg>PostgreSQL</li><li><svg><use href="#i-server"/></svg>Supabase</li><li><svg><use href="#i-shield"/></svg>권한·RLS 설계</li>
       </ul>

@@ -16,7 +16,16 @@
   <article class="detail" id="baseball" aria-labelledby="baseball-h">
     <h1 id="baseball-h">야구 투구 데이터 파이프라인과 투구 가치 검증</h1>
     <p class="kind">개인 프로젝트. MLB와 트리플A 2025–2026 공개 데이터, Python, DuckDB(SQL), CatBoost, pytest.</p>
-  <figure class="ledger wide" aria-labelledby="ledger-cap">
+
+    <div class="summary">
+      <p><b>무엇을</b> 공개 투구 트래킹 데이터 277만 건을 모아 DuckDB 데이터베이스로 정리하고, 품질을 검사한 뒤 투구 하나하나의 득점 가치를 매기는 모델을 만들었습니다.</p>
+      <p><b>왜</b> 석사 논문에서 풀지 못한 질문, "트래킹 정보를 더하면 선수 평가가 정말 나아지는가, 우연은 아닌가"를 다시 확인하기 위해서입니다.</p>
+      <p><b>결과</b> 타구 결과의 운을 걷어낸 개선 모델로 다음 시즌 득점가치 예측 상관이 0.299에서 0.356으로 올랐습니다. 투구 위치 습관으로 만든 지표는 다음 시즌 ABS 득실을 순위 상관 0.36으로 맞혀, 직전 시즌 값(0.21)보다 정확했습니다.</p>
+      <p><b>한계</b> 트래킹 정보만 더한 처음 모델은 득점가치 예측 개선(+0.037)이 유의하지 않았고, 0.356도 이상치 투수 7명을 뺀 결과입니다. 구장 효과와 KBO 타자 수준·공인구는 반영하지 못했습니다.</p>
+    </div>
+
+    <h3 id="b-collect">데이터 수집과 전처리</h3>
+    <figure class="ledger wide" aria-labelledby="ledger-cap">
     <ol>
       <li><span class="step">수집 데이터</span><span class="num">2종</span><span class="what">투구 기록 CSV(날짜별)<br>경기·선수 정보 API</span></li>
       <li><span class="step">전처리</span><span class="num">2,772,133</span><span class="what">투구 한 개 = 한 줄로 정리<br>+ 경기 9,360, 선수 3,200</span></li>
@@ -25,16 +34,8 @@
       <li><span class="step">검증</span><span class="num">2,000회</span><span class="what">투수를 다시 뽑아<br>오차 범위 계산</span></li>
       <li><span class="step">재판정</span><span class="num">367,582구</span><span class="what">KBO 2026 자동 볼 판정<br>기준으로 다시 판정</span></li>
     </ol>
-    <figcaption id="ledger-cap">데이터를 모으는 단계부터 검증까지, 각 단계에서 확인한 숫자입니다.</figcaption>
+    <figcaption id="ledger-cap">수집부터 검증까지 각 단계에서 확인한 숫자입니다.</figcaption>
   </figure>
-
-    <div class="summary">
-      <p><b>무엇을</b> 공개 투구 트래킹 데이터 277만 건을 모아 DuckDB 데이터베이스로 정리하고, 품질을 검사한 뒤 투구 하나하나의 득점 가치를 매기는 모델을 만들었습니다.</p>
-      <p><b>왜</b> 석사 논문에서 풀지 못한 질문, "트래킹 정보를 더하면 선수 평가가 정말 나아지는가, 우연은 아닌가"를 다시 확인하기 위해서입니다.</p>
-      <p><b>결과</b> 모든 차이에 신뢰구간을 붙여 어디서 유의하고 어디서 아닌지를 가렸고, 같은 투구를 KBO 2026 자동 볼 판정(ABS) 기준으로 다시 판정해 투수별 득실로 바꿨습니다.</p>
-    </div>
-
-    <h3 id="b-collect">데이터 수집과 전처리</h3>
     <ul class="tight">
       <li>Baseball Savant의 Statcast CSV를 <b>날짜 단위로 요청</b>하고 날짜별로 로컬에 캐시했습니다. 서버에 부담을 주지 않도록 요청 사이 2초를 두었고, 실패한 요청은 최대 5번까지 간격을 늘려 다시 시도합니다. MLB와 트리플A 두 시즌을 모으는 데 약 4시간이 걸렸습니다.</li>
       <li>MLB Stats API의 JSON에서 경기 일정과 실제 구장, 선수의 키·투구 손·생년월일을 받았습니다.</li>
